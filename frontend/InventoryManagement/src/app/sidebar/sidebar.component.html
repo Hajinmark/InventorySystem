@@ -1,0 +1,85 @@
+<main class="sidebar bg-gray-100 font-family-karla min-h-screen flex flex-col md:flex-row">
+
+  <!-- Sidebar -->
+  <aside class="bg-sidebar w-full md:w-64 hidden md:block shadow-xl">
+    <div class="p-6">
+      <a href="index.html" class="text-white text-3xl font-semibold uppercase hover:text-gray-300">
+        Inventory Management
+      </a>
+    </div>
+    <nav class="text-white text-base font-semibold pt-3">
+      <a routerLink="/dashboard" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+        <i class="fas fa-tachometer-alt mr-3"></i>
+        Dashboard
+      </a>
+      <a routerLink="/category" routerLinkActive="active" id="sidebar-link" 
+      class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-ite">
+        <i class="fas fa-table mr-3"></i>
+        Category
+      </a>
+      <a routerLink="/supplier" id="sidebar-link" routerLinkActive="active"
+      class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+        <i class="fas fa-table mr-3"></i>
+        Supplier
+      </a>
+      <a routerLink="/product" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+        <i class="fas fa-align-left mr-3"></i>
+        Product
+      </a>
+      <a routerLink="/customer" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+        <i class="fas fa-tablet-alt mr-3"></i>
+        Customer
+      </a>
+      <!-- <a routerLink="/order" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+        <i class="fas fa-calendar mr-3"></i>
+        Order
+      </a> -->
+      <ul class="sidebar text-white opacity-75 hover:opacity-100 py-4 pl-6">
+        <!-- Orders Parent -->
+        <li (click)="toggleOrder()"  class="sidebar-item cursor-pointer text-white mt-3 pl-3 flex justify-between">
+          <span class="mr-4">Orders</span>
+          <span class="arrow" [class.open]="isOrderOpen">▾</span>
+        </li>
+
+        <!-- Orders Submenu -->
+        <ul *ngIf="this.isOrderOpen" class="submenu mt-3 pl-3 ">
+          <li routerLink="/order" routerLinkActive="active" class="cursor-pointer mt-2">
+            Create Order
+          </li>
+          <li routerLink="/manage-order" routerLinkActive="active" class="cursor-pointer mt-2">
+            Manage Orders
+          </li>
+        </ul>
+      </ul>
+       <a routerLink="/UserRegistration" class="flex items-center text-white opacity-75 hover:opacity-100 py-4 pl-6 nav-item">
+        <i class="fas fa-tablet-alt mr-3"></i>
+        Manage Users
+      </a>
+
+
+    </nav>
+  </aside>
+
+    <!-- <header class="w-full flex items-center bg-white py-4 px-6 shadow-md h-16">
+        <div>
+
+        </div>
+    </header> -->
+    <!-- <div class="flex-1 flex flex-col">
+
+
+      <header class="w-full flex items-center bg-white py-4 px-6 shadow-md h-16">
+        <div>
+
+        </div>
+      </header>
+
+
+        <div class="flex flex-col w-full overflow-x-hidden flex-grow">
+    
+        <div class="flex-1 p-6">
+
+        </div>
+      </div>
+    </div> -->
+</main>

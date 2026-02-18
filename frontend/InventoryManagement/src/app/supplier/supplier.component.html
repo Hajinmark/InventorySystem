@@ -1,0 +1,274 @@
+<main class="m-5">
+   <header>
+         <h1 class="text-4xl font-bold">Supplier</h1>
+
+        <div class="mt-5 bg-white h-35  pt-6 px-6 rounded-2xl shadow">
+            <div class="flex justify-between">
+                <div class="search-input">
+                    <label for="search-supplier" class="text-lg">Search by name </label>
+                    <input type="text" name="searchCategory" id="searchCategory"
+                    class="border border-gray-300 rounded-xl px-3 py-2" 
+                    placeholder="Enter Supplier Name" [(ngModel)]="searchCompanyName" (input)="onSearchCompanyName()">
+                </div>
+
+                <div>
+                    <button class="bg-[#3674B5] text-white px-3 py-2 rounded-lg cursor-pointer" id="add-category-btn" (click)="onOpenAddSupplierModal()">
+                        <fa-icon [icon]="faPlus"></fa-icon>
+                        <span> Add New</span>
+                    </button>
+                </div>
+            </div>
+            <!-- 
+            <div class="flex items-start mt-3">
+                <button class="bg-green-600 text-white px-3 py-2 rounded-lg cursor-pointer" >
+                    <fa-icon [icon]="faFileExcel"></fa-icon>
+                    Export Excel
+                </button>
+            </div> -->
+        </div>
+    </header>
+    
+    <div class="supplier-container mt-7 rounded-2xl shadow p-5 bg-white overflow-x-auto scrollbar-thin">
+        <div class="supplier-list mx-auto rounded-xl bg-clip-border">
+           <table class="supplier-table w-full text-left table-auto min-w-max ">
+            <thead class="bg-gray-300 ">
+                <tr>
+                    <th>Supplier ID</th>
+                    <th>Company Name</th>
+                    <th>City</th>
+                    <th>Country</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let supplier of suppliersList">
+                    <td>{{supplier.supplierId}}</td>
+                    <td>{{supplier.companyName}}</td>
+                    <td>{{supplier.city}}</td>
+                    <td>{{supplier.country}}</td>
+                    <td>
+                        <button (click)="onShowDeleteSupplierForm(supplier)">
+                            <fa-icon [icon]="faTrash" style="color:#CB0404; cursor:pointer; margin-right:8px;"
+                            ></fa-icon>
+                        </button>
+                        <button (click)="onShowUpdateSupplier(supplier)">
+                            <fa-icon [icon]="faEdit" style="color:#309898; cursor:pointer;"></fa-icon>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+           </table>
+           
+           <footer class="flex justify-center mt-10">
+                 <pagination-controls>
+                    (pageChange)="page = $event"
+                    previosLabel="Previous"
+                    nextLabel="Next"
+                    [responsive]="true"
+                </pagination-controls>
+           </footer>
+        </div>
+    </div>
+
+
+    <!--Start Add Supplier Form Section -->
+    <div *ngIf="this.showAddSupplierForm" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3">
+            <header class="bg-[#3674B5] text-white rounded-t-lg flex justify-between p-3">
+                <div>
+                    <h1 class="text-2xl">Add Supplier</h1>
+                </div>
+                <div>
+                    <button class="cursor-pointer text-white hover:text-gray-300" (click)="onHideAddSupplierModal()">
+                        <fa-icon [icon]="faClose"></fa-icon>
+                    </button>
+                </div>
+            </header>
+
+            <div class="form-content mt-5">
+                <form [formGroup]="addSupplierForm" (ngSubmit)="onAddSupplier()">
+                    <div class="form-group p-4">
+                        <label for="category-name" class="block mb-2">Company Name<i class="text-red-500">*</i></label>
+                        <input type="text" id="companyName" formControlName="companyName"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter Company Name">
+                    </div>
+                    <div *ngIf="addSupplierForm.get('companyName')?.invalid && addSupplierForm.get('companyName')?.touched" class="text-red-500 pl-4">
+                        <small *ngIf="addSupplierForm.get('companyName')?.errors?.['required']">Company Name is required</small>
+                    </div>
+                    
+                    <div class="form-group p-4">
+                        <label for="category-description" class="block mb-2">Address <i class="text-red-500">*</i></label>
+                        <input type="text" id="address" formControlName="address"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500" 
+                        placeholder="Enter Address">
+                    </div>
+                    <div *ngIf="addSupplierForm.get('address')?.invalid && addSupplierForm.get('address')?.touched" class="text-red-500 pl-4">
+                        <small *ngIf="addSupplierForm.get('address')?.errors?.['required']">Address is required</small>
+                    </div>
+
+                    <div class="form-group p-4 flex space-x-4">
+                        <!-- City -->
+                        <div class="flex flex-col w-1/2">
+                            <label for="city" class="block mb-2">City <i class="text-red-500">*</i></label>
+
+                            <select id="city-dropdown"name="city" formControlName="city"
+                                class="bg-white border border-gray-300 px-4 py-2.5 rounded-md w-full">
+                                <option value="" disabled>Select a city</option>
+                                <option *ngFor="let city of citiesList" [value]="city.name">
+                                    {{ city.name }}
+                                </option>
+                            </select>
+
+                            <div *ngIf="addSupplierForm.get('city')?.invalid && addSupplierForm.get('city')?.touched" class="text-red-500 pl-1" >
+                                <small *ngIf="addSupplierForm.get('city')?.errors?.['required']">
+                                    City is required
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Zip Code -->
+                        <div class="flex flex-col w-1/2">
+                            <label for="zipcode" class="block mb-2">Zip Code <i class="text-red-500">*</i></label>
+                            <input type="text" name="zipcode" id="zipcode" formControlName="zipCode"  
+                            class="border border-gray-300 px-4 py-2 rounded-lg placeholder-gray-500 w-full" placeholder="Enter zip code" 
+                            (keypress)="onlyNumbers($event)" maxlength="4"/>
+                        
+                            <div *ngIf="addSupplierForm.get('zipCode')?.invalid && addSupplierForm.get('zipCode')?.touched" class="text-red-500 pl-4">
+                                <small *ngIf="addSupplierForm.get('zipCode')?.errors?.['required']">Zip Code is required</small>
+                            </div>
+                        </div>
+                        
+                    </div>
+                  
+                    <div class="button-group p-4 flex justify-end">
+                        <button type="submit" class="bg-[#3674B5] text-white px-4 py-2 rounded-lg mr-2 cursor-pointer">Save</button>
+                        <button type="button" class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer" 
+                        (click)="onHideAddSupplierModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--End of Add Supplier Form Section-->
+
+    <!--Start of Delete Supplier-->
+    <div *ngIf="this.showDeleteSupplierForm" class="delete-supplier-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3 ">
+            <header class="bg-[#CD5656] text-white rounded-t-lg p-3 flex justify-between">
+                <div>
+                    <h1>Confirm Deletion</h1>
+                </div>
+                <div>
+                    <button class="cursor-pointer text-white hover:text-gray-300" (click)="hideDeleteSupplierForm()">
+                        <fa-icon [icon]="faClose"></fa-icon>
+                    </button>
+                 </div>
+            </header>
+
+            <div class="form-content p-4">
+                <div class="form-body text-center">
+                    <div class="warning-sign mt-5">
+                        <fa-icon [icon]="faWarning" class="text-[#CD5656] text-6xl"></fa-icon>
+                    </div>
+                    <div class="warning-text mt-5">
+                         <p>Are you sure you want to delete ?</p>
+                    </div>
+                </div>
+                <div class="form-footer flex justify-end p-4 mt-5">
+                    <button type="submit" class="bg-[#CD5656] text-white px-4 py-1 rounded-lg mr-2 cursor-pointer" (click)="onDeleteSupplier()">
+                        <!-- <fa-icon [icon]="faTrash" class="text-white"></fa-icon> -->
+                        <span class="text-white">Delete</span>
+                    </button>
+                    <button class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer hover:bg-[#D3D3D3]" (click)="hideDeleteSupplierForm()">
+                        <span> Cancel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--End Delete Category Modal-->
+
+
+     <!--Start Update Supplier Form Section -->
+    <div *ngIf="this.showUpdateSupplierForm" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3">
+            <header class="bg-[#347433] text-white rounded-t-lg flex justify-between p-3">
+                <div>
+                    <h1 class="text-2xl">Update Supplier</h1>
+                </div>
+                <div>
+                    <button class="cursor-pointer text-white hover:text-gray-300" (click)="onHideUpdateSupplier()">
+                        <fa-icon [icon]="faClose"></fa-icon>
+                    </button>
+                </div>
+            </header>
+
+            <div class="form-content mt-5">
+                <form [formGroup]="updateSupplierForm" (ngSubmit)="onSubmitUpdateSupplier()">
+                    <div class="form-group p-4">
+                        <label for="category-name" class="block mb-2">Company Name<i class="text-red-500">*</i></label>
+                        <input type="text" id="companyName" formControlName="companyName"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter Company Name">
+                    </div>
+                     <div *ngIf="updateSupplierForm.get('companyName')?.invalid && updateSupplierForm.get('companyName')?.touched" class="text-red-500 pl-4">
+                        <small *ngIf="updateSupplierForm.get('companyName')?.errors?.['required']">Company Name is required</small>
+                    </div>
+                    
+                    <div class="form-group p-4">
+                        <label for="category-description" class="block mb-2">Address <i class="text-red-500">*</i></label>
+                        <input type="text" id="address" formControlName="address"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500" 
+                        placeholder="Enter Address">
+                    </div>
+                    <div *ngIf="updateSupplierForm.get('address')?.invalid && updateSupplierForm.get('address')?.touched" class="text-red-500 pl-4">
+                        <small *ngIf="updateSupplierForm.get('address')?.errors?.['required']">Address is required</small>
+                    </div>
+
+                    <div class="form-group p-4 flex space-x-4">
+                        <!-- City -->
+                        <div class="flex flex-col w-1/2">
+                            <label for="city" class="block mb-2">City <i class="text-red-500">*</i></label>
+
+                            <select id="city-dropdown"name="city" formControlName="city"
+                                class="bg-white border border-gray-300 px-4 py-2.5 rounded-md w-full">
+                                <option value="" disabled>Select a city</option>
+                                <option *ngFor="let city of citiesList" [value]="city.name">
+                                    {{ city.name }}
+                                </option>
+                            </select>
+
+                            <div *ngIf="addSupplierForm.get('city')?.invalid && addSupplierForm.get('city')?.touched" class="text-red-500 pl-1" >
+                                <small *ngIf="addSupplierForm.get('city')?.errors?.['required']">
+                                    City is required
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Zip Code -->
+                        <div class="flex flex-col w-1/2">
+                            <label for="zipcode" class="block mb-2">Zip Code <i class="text-red-500">*</i></label>
+                            <input type="text" name="zipcode" id="zipcode" formControlName="zipCode"  
+                            class="border border-gray-300 px-4 py-2 rounded-lg placeholder-gray-500 w-full" placeholder="Enter zip code" 
+                            (keypress)="onlyNumbers($event)" maxlength="4"/>
+                        
+                            <div *ngIf="addSupplierForm.get('zipCode')?.invalid && addSupplierForm.get('zipCode')?.touched" class="text-red-500 pl-4">
+                                <small *ngIf="addSupplierForm.get('zipCode')?.errors?.['required']">Zip Code is required</small>
+                            </div>
+                        </div>
+                        
+                    </div>
+                  
+                    <div class="button-group p-4 flex justify-end">
+                        <button type="submit" class="bg-[#347433] text-white px-4 py-2 rounded-lg mr-2 cursor-pointer">Update</button>
+                        <button type="button" class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer" 
+                        (click)="onHideUpdateSupplier()" >Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--End of Update Supplier Form Section-->
+
+</main>

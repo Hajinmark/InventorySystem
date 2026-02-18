@@ -1,0 +1,90 @@
+<div class="m-6">    
+    <div class="flex justify-between items-center">
+        <div class="mb-7">
+            <span class="text-3xl font-semibold">User Profile</span>
+        </div>
+
+        <div class="mb-7">
+            <button class="bg-[#3674B5] text-white p-2 rounded-md cursor-pointer" (click)="this.onEditProfile()">Edit Profile</button>
+        </div>
+    </div>
+    
+
+    <div class="user_profile_header_container  bg-white p-10 shadow-md rounded-lg">
+
+        <div class="flex justify-start gap-7 ">
+
+            <div class="mt-4">
+                <fa-icon [icon]="faUserCircle"  class="bg-[#3674B5] text-white p-3 rounded-full text-5xl"></fa-icon>
+            </div>
+
+            <div>
+                <span class="fullName block text-xl font-semibold">{{ fullName }}</span>
+                <span class="email block text-gray-500">{{ email }}</span>
+                <span class="username text-sm text-gray-400 mt-1">Username: {{userLoggedIn}}</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="user_profile_details bg-white mt-8 shadow-md p-7 rounded-lg">
+        <form [formGroup]="userProfile" (ngSubmit)="onUpdateUserProfile()">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="firstName text-sm font-bold">First Name</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="firstName">
+                </div>
+                <div>
+                    <label for="firstName text-sm font-bold">Middle Name</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="middleName">
+                </div>
+                
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-7">
+
+                <div>
+                    <label for="lastName text-sm font-bold">Last Name</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="lastName">
+                </div>
+
+                <div>
+                    <label for="birthDate text-sm font-bold">Birth Date</label>
+                    <input type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="birthDate"/>
+                </div>
+                
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-7">
+                
+                <div>
+                    <label for="gender text-sm font-bold">Gender</label>
+                    <select class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="contactNo text-sm font-bold">Contact Number</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="contactNumber"/>
+                </div>
+                
+            </div>
+
+            <div class="mt-7">
+                <label for="address text-sm font-bold">Address</label>
+                <textarea name="" id="" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="address"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-4 mt-7">
+                <input type="submit" *ngIf="this.isButtonVisible"
+                    value="Save Changes" class="bg-[#3674B5] text-white px-3 py-1.5 rounded-md cursor-pointer">
+
+                <button *ngIf="this.isButtonVisible" class="bg-gray-300 text-black px-3 py-1.5 rounded-md cursor-pointer" (click)="onCancel()">
+                    Cancel
+                </button>
+               
+            </div>
+        </form>
+    </div>
+</div>

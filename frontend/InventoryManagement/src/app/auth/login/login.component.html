@@ -1,0 +1,47 @@
+<div class="login-container fixed inset-0 flex justify-center items-start pt-20 bg-[#F3F4F6]">
+    <div class="login-wrap bg-white p-8 rounded-2xl shadow-lg w-full max-w-sm">
+        <header class="text-3xl font-bold text-center mt-8">
+            <span>Login</span>
+        </header>
+        
+        <main>
+           <form [formGroup]="LoginForm" (ngSubmit)="onUserLogin()">
+                <div class="flex flex-col mt-10 w-full items-center p-3 space-y-6">
+                
+                    <!-- Username -->
+                    <div class="w-full max-w-md flex flex-col items-center">
+                        <label class="self-start text-gray-700 mb-2">Username <span class="text-red-500">*</span></label>
+                        <input type="text" class="border border-gray-300 rounded w-full p-3" id="username" 
+                        placeholder="Enter your username" formControlName="username"
+                        [class.is-invalid]="this.LoginForm.get('username')?.invalid && this.LoginForm.get('username')?.touched || this.message" />
+
+                        <!--Error Messages-->
+                         <div class="self-start text-red-500 text-sm mt-1" *ngIf="LoginForm.get('username')?.touched && LoginForm.get('username')?.invalid">
+                            <div *ngIf="LoginForm.get('username')?.errors?.['required']">Username is required</div>
+                            <div *ngIf="LoginForm.get('username')?.errors?.['minlength']">Username must be at least 3 characters</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="w-full max-w-md flex flex-col items-center">
+                        <label class="self-start text-gray-700 mb-2">Password <span class="text-red-500">*</span></label>
+                        <input type="password" class="border border-gray-300 rounded w-full p-3" placeholder="Enter your password" id="password"
+                        formControlName="password" [class.is-invalid]="this.LoginForm.get('password')?.invalid && this.LoginForm.get('password')?.touched || this.message" />
+
+                         <!--Error Messages-->
+                         <div class="self-start text-red-500 text-sm mt-1" *ngIf="LoginForm.get('password')?.touched && LoginForm.get('password')?.invalid">
+                            <div *ngIf="LoginForm.get('password')?.errors?.['required']">Password is required</div>
+                            <div *ngIf="LoginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</div>
+                        </div>
+                    </div>
+
+                    <input type="submit" value="Login" class="bg-[#3674B5] text-white w-full p-3 rounded-2xl cursor-pointer hover:bg-sky-700">
+                    <div class="message-container text-center">
+                        <span class="text-red-500">{{ this.message }}</span>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+

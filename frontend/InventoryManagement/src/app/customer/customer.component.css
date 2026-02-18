@@ -1,0 +1,40 @@
+.customer-table
+{
+    border-radius: 25px;
+}
+.customer-table th
+{
+    padding: 13px;
+    color: black;
+    text-align: center;
+    border: 1px solid #ddd;
+    font-weight: bold;
+}
+.customer-table td
+{
+    padding: 13px;
+    text-align: center;
+    border : 1px solid #ddd;
+}
+
+#searchCategory:focus
+{
+    border-color: #3674B5;
+    outline : none;
+}
+
+#category-name:focus
+{
+    border-color: #3674B5;
+    outline : none;
+}
+
+#category-description:focus
+{
+    border-color: #3674B5;
+    outline : none;
+}
+
+input.ng-touched.ng-invalid, select.ng-touched.ng-invalid{
+  border: 1px solid red;
+}

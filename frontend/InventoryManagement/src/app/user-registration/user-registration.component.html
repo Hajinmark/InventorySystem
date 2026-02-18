@@ -1,0 +1,416 @@
+<div class="m-5">
+    
+    <header>
+        <span class="text-4xl font-bold">Manage Users</span>
+    </header>
+    <!-- <div class="customer-container mt-7 bg-white p-6 rounded-2xl shadow space-y-4">
+        <div class="ml-auto ">
+            <button class="bg-[#3674B5] text-white px-3 py-2 rounded-lg cursor-pointer" id="add-category-btn" 
+            (click)="showAddUserModal()">
+                <span>Add New</span>
+            </button>
+        </div>
+    </div> -->
+
+    <div class="search-container bg-white p-4 mb-5 rounded-2xl shadow space-y-4 mt-7">
+        <form class="flex flex-wrap gap-4 items-end" [formGroup]="this.searchForm">
+            <!-- Username -->
+            <div class="w-full sm:w-1/2 lg:w-40">
+               <label>Username :</label>
+               <input
+                type="text"
+                formControlName=""
+                class="bg-white border border-gray-300 p-2 rounded-md w-full"
+                placeholder="Search Username" formControlName="username">
+            </div>
+
+            <!-- First Name-->
+            <div class="w-full sm:w-1/2 lg:w-40">
+                <label>First Name :</label>
+                <input
+                    type="text"
+                    formControlName=""
+                    class="bg-white border border-gray-300 p-2 rounded-md w-full"
+                    placeholder="Search First Name" formControlName="firstName">
+            </div>
+
+            <!-- Last Name-->
+            <div class="w-full sm:w-1/2 lg:w-40">
+                <label>Last Name :</label>
+                <input
+                    type="text"
+                    formControlName=""
+                    class="bg-white border border-gray-300 p-2 rounded-md w-full"
+                    placeholder="Search Last Name" formControlName="lastName">
+            </div>
+
+            <!-- Email -->
+            <div class="w-full sm:w-full lg:flex-1">
+            <label>Email :</label>
+            <input
+                type="text"
+                formControlName="searchOrder"
+                class="bg-white border border-gray-300 p-2 rounded-md w-full"
+                placeholder="Search Email" formControlName="email">
+            </div>
+
+            <!-- Button -->
+            <div class="w-full lg:w-auto lg:ml-auto flex items-end gap-4">
+                <button
+                    type="submit"
+                    class="w-full lg:w-auto bg-[#3674B5] text-white px-4 py-2 rounded-lg cursor-pointer" (click)="onSearchUsers()">
+                    Search
+                </button>
+
+                <button class="bg-[#3674B5] text-white px-3 py-2 rounded-lg cursor-pointer" id="add-category-btn" 
+                (click)="showAddUserModal()">
+                    <span>Add New</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="recent-orders-container mt-7 rounded-2xl shadow p-5 bg-white">
+        <div class="orders-container mt-4 min-w-full">
+            <table class="table-auto min-w-full border border-gray-300">
+                <thead class="bg-gray-300 text-left">
+                    <tr>
+                        <th class="px-6 py-3">Username</th>
+                        <th class="px-6 py-3">First Name</th>
+                        <th class="px-6 py-3">Last Name</th>
+                        <th class="px-6 py-3">Email</th>
+                        <th class="px-6 py-3">Status</th>
+                        <th class="px-6 py-3">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-300">
+                    <tr class="text-left divide-x divide-gray-300" *ngFor="let user of userList">
+                        <td class="px-6 py-3">{{ user.username }}</td>
+                        <td class="px-6 py-3">{{ user.firstName }}</td>
+                        <td class="px-6 py-3">{{ user.lastName}}</td>
+                        <td class="px-6 py-3">{{ user.email }}</td>
+                        <td class="px-6 py-3 ">
+                            <span class="pr-2 pl-2 rounded-full" [ngClass]="user.status ? 'bg-green-400 text-white' : 'bg-red-400 text-white'">
+                                {{ user.status ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                         <td class="px-6 py-3 text-center space-x-2">
+                            <button class="text-[#3674B5] hover:text-blue-800 cursor-pointer" (click)="onShowDisplayViewModal(user.username)">
+                                <fa-icon [icon]="faEye"></fa-icon>
+                            </button>
+                            <!-- Update Button -->
+                            <button class="text-teal-600 hover:text-teal-800 cursor-pointer" (click)="onShowUpdate(user.username)">
+                                <fa-icon [icon]="faEdit"></fa-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+             <footer class="flex justify-center mt-10">
+                 <pagination-controls>
+                    (pageChange)="page = $event"
+                    previosLabel="Previous"
+                    nextLabel="Next"
+                    [responsive]="true"
+                </pagination-controls>
+           </footer>
+        </div>
+    </div>
+
+    <!--- Start of add user Modal-->
+    <div *ngIf="this.displayUserModal" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50 px-4">
+        <div class="form-container bg-white rounded-lg shadow-md w-3/5 p-5">
+            <header>
+                <h1 class="text-2xl font-bold">User Registration</h1>
+            </header>
+
+            <div class="mt-7">
+                <span class="text-lg font-bold">Account Information</span>
+            </div>
+
+            <div class="modal-content mt-7">
+                <form [formGroup]="this.UserRegistrationForm" (ngSubmit)="addNewUser()">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="username" class="block">Username <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your username"
+                            formControlName="username">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block">Email <span class="text-red-500">*</span></label>
+                            <input type="email" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your email"
+                            formControlName="email" [class.is-invalid]="this.UserRegistrationForm.get('email')?.invalid && this.UserRegistrationForm.get('email')?.touched">
+                        </div>
+
+                        <div>
+                            <label for="password" class="block">Password <span class="text-red-500">*</span></label>
+                            <input type="password" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your password"
+                            formControlName="passwordHash" [class.is-invalid]="this.UserRegistrationForm.get('passwordHash')?.invalid && this.UserRegistrationForm.get('passwordHash')?.touched">
+                        </div>
+                    </div>
+
+                    <div class="mt-7">
+                        <span class="text-lg font-bold">User Profile</span>
+                    </div>
+
+                    <div formGroupName="userProfileDTO">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                            <div>
+                                <label for="firstname" class="block">First Name <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your first name"
+                                formControlName="firstName" [class.is-invalid]="this.UserRegistrationForm.get('userProfileDTO.firstName')?.invalid && this.UserRegistrationForm.get('userProfileDTO.firstName')?.touched">
+                            </div>
+
+                            <div>
+                                <label for="middlename" class="block">Middle Name <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your middle name"
+                                formControlName="middleName" [class.is-invalid]="this.UserRegistrationForm.get('userProfileDTO.middleName')?.invalid && this.UserRegistrationForm.get('userProfileDTO.middleName')?.touched">
+                            </div>
+
+                            <div>
+                                <label for="lastname" class="block">Last Name <span class="text-red-500">*</span></label>
+                                <input type="lastname" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your last name"
+                                formControlName="lastName" [class.is-invalid]="this.UserRegistrationForm.get('userProfileDTO.lastName')?.invalid && this.UserRegistrationForm.get('userProfileDTO.lastName')?.touched">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                            <div>
+                                <label for="birthDate" class="block">Birth Date <span class="text-red-500">*</span></label>
+                                <input type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="birthDate"
+                                [class.is-invalid]="this.UserRegistrationForm.get('userProfileDTO.birthDate')?.invalid && this.UserRegistrationForm.get('userProfileDTO.birthDate')?.touched"/>
+                            </div>
+
+                            <div>
+                                <label for="gender" class="block">Gender <span class="text-red-500">*</span></label>
+                                <select class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="gender" [class.is-invalid]="this.UserRegistrationForm.get('userProfileDTO.gender')?.invalid && this.UserRegistrationForm.get('userProfileDTO.gender')?.touched">
+                                    <option value="">Select</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="contactnumber" class="block">Contact Number <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your contact no."
+                                formControlName="contactNumber" [class.is-invalid]="this.UserRegistrationForm.get('userProfileDTO.contactNumber')?.invalid && this.UserRegistrationForm.get('userProfileDTO.contactNumber')?.touched">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-7">
+                            <label for="address">Address <span class="text-red-500">*</span></label>
+                            <textarea name="" id="" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="address"
+                            [class.is-invalid]="this.UserRegistrationForm.get('userProfileDTO.address')?.invalid && this.UserRegistrationForm.get('userProfileDTO.address')?.touched"
+                            ></textarea>
+                        </div>
+                    </div>
+                    <footer class="flex justify-end gap-4 mt-8">
+                        <input type="submit" value="Register" class="bg-[#3674B5] text-white px-3 py-1.5 rounded-md cursor-pointer">
+                        <input type="button" value="Cancel" class="bg-gray-300 text-black px-3 py-1.5 rounded-md cursor-pointer" (click)="showAddUserModal()">
+                    </footer>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--- End of modal-->
+
+    <!--- Start of update user Modal-->
+    <div *ngIf="this.displayUpdateModal" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50 px-4">
+        <div class="form-container bg-white rounded-lg shadow-md w-3/5 p-5">
+            <header>
+                <h1 class="text-2xl font-bold">Update User Details</h1>
+            </header>
+
+            <div class="mt-7">
+                <span class="text-lg font-bold">Account Information</span>
+            </div>
+
+            <div class="modal-content mt-7">
+                <form [formGroup]="this.UserUpdateRegistrationForm" (ngSubmit)="onUpdateUserInfo()">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="username" class="block">Username <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your username"
+                            formControlName="username" [class.is-invalid]="this.UserUpdateRegistrationForm.get('username')?.invalid && this.UserUpdateRegistrationForm.get('username')?.touched">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block">Email <span class="text-red-500">*</span></label>
+                            <input type="email" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your email"
+                            formControlName="email" [class.is-invalid]="this.UserUpdateRegistrationForm.get('email')?.invalid && this.UserUpdateRegistrationForm.get('email')?.touched">
+                        </div>
+
+                        <div>
+                            <label for="status" class="block">Status <span class="text-red-500">*</span></label>
+                            <select class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="isActive" [class.is-invalid]="this.UserUpdateRegistrationForm.get('isActive')?.invalid && this.UserUpdateRegistrationForm.get('isActive')?.touched">
+                                <option [ngValue]="true">Activate</option>
+                                <option [ngValue]="false">Deactivate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-7">
+                        <span class="text-lg font-bold">User Profile</span>
+                    </div>
+
+                    <div formGroupName="userProfileDTO">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                            <div>
+                                <label for="firstname" class="block">First Name <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your first name"
+                                formControlName="firstName" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.firstName')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.firstName')?.touched">
+                            </div>
+
+                            <div>
+                                <label for="middlename" class="block">Middle Name <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your middle name"
+                                formControlName="middleName" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.middleName')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.middleName')?.touched">
+                            </div>
+
+                            <div>
+                                <label for="lastname" class="block">Last Name <span class="text-red-500">*</span></label>
+                                <input type="lastname" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your last name"
+                                formControlName="lastName" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.lastName')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.lastName')?.touched">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                            <div>
+                                <label for="birthDate" class="block">Birth Date <span class="text-red-500">*</span></label>
+                                <input type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="birthDate"
+                                [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.birthDate')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.birthDate')?.touched"/>
+                            </div>
+
+                            <div>
+                                <label for="gender" class="block">Gender <span class="text-red-500">*</span></label>
+                                <select class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="gender" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.gender')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.gender')?.touched">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="contactnumber" class="block">Contact Number <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your contact no."
+                                formControlName="contactNumber" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.contactNumber')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.contactNumber')?.touched">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-7">
+                            <label for="address">Address <span class="text-red-500">*</span></label>
+                            <textarea name="" id="" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="address"
+                            [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.address')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.address')?.touched"
+                            ></textarea>
+                        </div>
+                    </div>
+                    <footer class="flex justify-end gap-4 mt-8">
+                        <input type="submit" value="Save Changes" class="bg-[#3674B5] text-white px-3 py-1.5 rounded-md cursor-pointer">
+                        <input type="button" value="Cancel" class="bg-gray-300 text-black px-3 py-1.5 rounded-md cursor-pointer" (click)="onHideUpdate()">
+                    </footer>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--- End of modal-->
+
+
+    <!--- Start of view user Modal-->
+    <div *ngIf="this.displayViewModal" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50 px-4">
+        <div class="form-container bg-white rounded-lg shadow-md w-3/5 p-5">
+            <header>
+                <h1 class="text-2xl font-bold">View User Details</h1>
+            </header>
+
+            <div class="mt-7">
+                <span class="text-lg font-bold">Account Information</span>
+            </div>
+
+            <div class="modal-content mt-7">
+                <form [formGroup]="this.UserUpdateRegistrationForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="username" class="block">Username <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your username"
+                            formControlName="username" [class.is-invalid]="this.UserUpdateRegistrationForm.get('username')?.invalid && this.UserUpdateRegistrationForm.get('username')?.touched">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block">Email <span class="text-red-500">*</span></label>
+                            <input type="email" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your email"
+                            formControlName="email" [class.is-invalid]="this.UserUpdateRegistrationForm.get('email')?.invalid && this.UserUpdateRegistrationForm.get('email')?.touched">
+                        </div>
+
+                        <!-- <div>
+                            <label for="password" class="block">Password <span class="text-red-500">*</span></label>
+                            <input type="password" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your password"
+                            formControlName="passwordHash" [class.is-invalid]="this.UserUpdateRegistrationForm.get('passwordHash')?.invalid && this.UserUpdateRegistrationForm.get('passwordHash')?.touched">
+                        </div> -->
+                    </div>
+
+                    <div class="mt-7">
+                        <span class="text-lg font-bold">User Profile</span>
+                    </div>
+
+                    <div formGroupName="userProfileDTO">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                            <div>
+                                <label for="firstname" class="block">First Name <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your first name"
+                                formControlName="firstName" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.firstName')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.firstName')?.touched">
+                            </div>
+
+                            <div>
+                                <label for="middlename" class="block">Middle Name <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your middle name"
+                                formControlName="middleName" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.middleName')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.middleName')?.touched">
+                            </div>
+
+                            <div>
+                                <label for="lastname" class="block">Last Name <span class="text-red-500">*</span></label>
+                                <input type="lastname" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your last name"
+                                formControlName="lastName" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.lastName')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.lastName')?.touched">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-7">
+                            <div>
+                                <label for="birthDate" class="block">Birth Date <span class="text-red-500">*</span></label>
+                                <input type="date" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="birthDate"
+                                [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.birthDate')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.birthDate')?.touched"/>
+                            </div>
+
+                            <div>
+                                <label for="gender" class="block">Gender <span class="text-red-500">*</span></label>
+                                <select class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="gender" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.gender')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.gender')?.touched">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="contactnumber" class="block">Contact Number <span class="text-red-500">*</span></label>
+                                <input type="text" class="w-full border border-gray-300 rounded-xl px-3 py-2" placeholder="Enter your contact no."
+                                formControlName="contactNumber" [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.contactNumber')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.contactNumber')?.touched">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-7">
+                            <label for="address">Address <span class="text-red-500">*</span></label>
+                            <textarea name="" id="" class="w-full border border-gray-300 rounded-xl px-3 py-2" formControlName="address"
+                            [class.is-invalid]="this.UserUpdateRegistrationForm.get('userProfileDTO.address')?.invalid && this.UserUpdateRegistrationForm.get('userProfileDTO.address')?.touched"
+                            ></textarea>
+                        </div>
+                    </div>
+                    <footer class="flex justify-end gap-4 mt-8">
+                        <!-- <input type="submit" value="Save Changes" class="bg-[#3674B5] text-white px-3 py-1.5 rounded-md cursor-pointer"> -->
+                        <input type="button" value="Cancel" class="bg-gray-300 text-black px-3 py-1.5 rounded-md cursor-pointer" (click)="onHideViewModal()">
+                    </footer>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!--- End of modal-->
+</div>

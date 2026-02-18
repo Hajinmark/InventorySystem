@@ -1,0 +1,332 @@
+<div class="m-5">
+    <header class="w-auto h-auto">
+         <h1 class="text-4xl font-bold">Customer</h1>
+
+        <div class="mt-5 bg-white h-35  pt-6 px-6 rounded-2xl shadow">
+            <div class="search-container">
+                <label for="">Search : </label>
+                <div class="flex justify-start search-fields">
+                    <div class="customer-code pr-4">
+                        <input type="text" id="customerCode" [(ngModel)]="customerCode" class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500" placeholder="Customer Code">
+                    </div>
+
+                    <div class="firstname pr-4">
+                        <input type="text" id="firstname" [(ngModel)]="firstName" class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500" placeholder="First Name">
+                    </div>
+
+                    <div class="lastname pr-4">
+                        <input type="text" id="lastname" [(ngModel)]="lastName" class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500" placeholder="Last Name">
+                    </div>
+
+                    <div class="email pr-4">
+                        <input type="text" id="email" [(ngModel)]="email" class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500" placeholder="Email">
+                    </div>
+
+                    <div>
+                        <button class="bg-[#3674B5] text-white px-3 py-2 rounded-lg cursor-pointer text-base"  (click)="onLoadSearchCustomer()">
+                            <span>Search</span>
+                        </button>
+                    </div>
+
+                    <div class="ml-4">
+                        <button class="bg-[#3674B5] text-white px-3 py-2 rounded-lg cursor-pointer text-base" (click)="onResetCustomersList()">
+                            <span>Reset</span>
+                        </button>
+                    </div>
+
+                    <div class="ml-auto ">
+                        <button class="bg-[#3674B5] text-white px-3 py-2 rounded-lg cursor-pointer" id="add-category-btn" >
+                            <fa-icon [icon]="faPlus"></fa-icon>
+                            <span (click)="onShowAddModal()">Add New</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</header>
+
+<main>
+    <div *ngIf="this.showAddCustomerModal" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50 px-4">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3">
+            <header class="bg-[#3674B5] text-white rounded-t-lg flex justify-between p-3">
+                <div>
+                    <h1 class="text-2xl">Add Customer</h1>
+                </div>
+                <div>
+                    <button  class="cursor-pointer text-white hover:text-gray-300">
+                        <!-- <fa-icon [icon]="faClose" style="cursor:pointer; font-size: 20px;"></fa-icon> -->
+                    </button>
+                </div>
+            </header>
+
+            <div class="form-content mt-2">
+                <form [formGroup]="addCustomerForm" (ngSubmit)="onAddNewCustomer()">
+                    <div class="form-group p-2">
+                        <label for="firstName" class="block mb-2">First Name <i class="text-red-500">*</i></label>
+                        <input type="text" id="firstName" formControlName="firstName"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter First Name">
+                        
+                        <div *ngIf="addCustomerForm.get('firstName')?.touched && addCustomerForm.get('firstName')?.invalid" class="text-red-500 text-sm">
+                            <span *ngIf="addCustomerForm.get('firstName')?.errors?.['required']">First Name is required.</span>
+                        </div>
+
+                    </div>
+                  
+                    <div class="form-group p-2">
+                        <label for="lastName" class="block mb-2">Last Name <i class="text-red-500">*</i></label>
+                        <input type="text" id="lastName" formControlName="lastName"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter Last Name">
+
+                        <div *ngIf="addCustomerForm.get('lastName')?.touched && addCustomerForm.get('lastName')?.invalid" class="text-red-500 text-sm">
+                            <span *ngIf="addCustomerForm.get('lastName')?.errors?.['required']">Last Name is required.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group p-2">
+                        <label for="email">Email <i class="text-red-500">*</i></label>
+                        <input type="email" class="block mb-2" id="email" formControlName="email"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter Email">
+
+                        <div *ngIf="addCustomerForm.get('email')?.touched && addCustomerForm.get('email')?.invalid" class="text-red-500 text-sm">
+                            <span *ngIf="addCustomerForm.get('email')?.errors?.['required']">Email is required.</span>
+                        </div>
+
+                    </div>
+
+                     <div class="form-group p-2">
+                        <label for="phoneNumber">Phone </label>
+                        <input type="text" class="block mb-2" id="phoneNumber" formControlName="phoneNumber"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter Phone Number" (input)="allowOnlyNumbers($event)" maxlength="11">
+
+                        <div *ngIf="addCustomerForm.get('phoneNumber')?.touched && addCustomerForm.get('phoneNumber')?.invalid" class="text-red-500 text-sm">
+                            <span *ngIf="addCustomerForm.get('phoneNumber')?.errors?.['required']">Phone Number is required.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group p-2">
+                        <div class="flex justify-between items-center gap-1">
+                            <div class="flex-1">
+                                <label for="address">Address</label>
+                                <input type="text" class="block mb-2" id="address" formControlName="address"
+                                class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                                placeholder="Enter Address">
+                                
+                                <div *ngIf="addCustomerForm.get('address')?.touched && addCustomerForm.get('address')?.invalid" class="text-red-500 text-sm">
+                                    <span *ngIf="addCustomerForm.get('address')?.errors?.['required']">Address is required.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex-1">
+                               <label for="city" class="block">City</label>
+
+                                <select id="city-dropdown"name="city" formControlName="city"
+                                    class="bg-white border border-gray-300 p-2 rounded-md w-full">
+                                    <option value="" disabled>Select a city</option>
+                                    <option *ngFor="let city of cities" [value]="city.name">
+                                        {{city.name}}
+                                    </option>
+                                </select>
+
+                                <div *ngIf="addCustomerForm.get('city')?.touched && addCustomerForm.get('city')?.invalid" class="text-red-500 text-sm">
+                                    <span *ngIf="addCustomerForm.get('city')?.errors?.['required']">City is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group p-4 flex justify-end">
+                        <button type="submit" class="bg-[#3674B5] text-white px-4 py-2 rounded-lg mr-2 cursor-pointer">Save</button>
+                        <button type="button" class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer" (click)="onHideAddModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- End of Add Modal-->
+
+    <div class="customer-content mt-7 rounded-2xl shadow p-5 bg-white overflow-x-auto scrollbar-thin">
+        <div class="customer-list mx-auto rounded-xl bg-clip-border">
+           <table class="customer-table w-full text-left table-auto min-w-max ">
+            <thead class="bg-gray-300 ">
+                <tr>
+                    <th class="w-1/7">Customer Code</th>
+                    <th class="w-1/4">Full Name</th>
+                    <th class="w-1/4">Email</th>
+                    <th class="w-1/6">Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let customer of customers">
+                    <td>{{customer.customerCode}}</td>
+                    <td>{{customer.fullName}}</td>
+                    <td>{{customer.email}}</td>
+                    <td>
+                        @if(!customer.status)
+                        {
+                            <span class="bg-red-700 text-white pr-2 pl-2 rounded-full">Inactive</span>
+                        }
+                        @else 
+                        {
+                            <span class="bg-green-700 text-white pr-2 pl-2 rounded-full">Active</span>
+                        }
+                    </td>
+                    <td>
+                        <button (click)="onShowDeleteModal(customer)">
+                            <fa-icon [icon]="faTrash" style="color:#CB0404; cursor:pointer; margin-right:8px;"></fa-icon>
+                        </button>
+                        <button (click)="onShowUpdateCustomerModal(customer)">
+                            <fa-icon [icon]="faEdit" style="color:#309898; cursor:pointer;"></fa-icon>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+           </table>
+           
+           <footer class="flex justify-center mt-10">
+                 <pagination-controls>
+                    (pageChange)="page = $event"
+                    previosLabel="Previous"
+                    nextLabel="Next"
+                    [responsive]="true"
+                </pagination-controls>
+           </footer>
+        </div>
+    </div>
+    
+    <!--Start Delete Customer  Modal-->
+    <div *ngIf="this.showDeleteCustomerModal" class="delete-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3 ">
+            <header class="bg-[#CD5656] text-white rounded-t-lg p-3 flex justify-between">
+                <div>
+                    <h1>Confirm Deletion</h1>
+                </div>
+                <div>
+                    <button class="cursor-pointer text-white hover:text-gray-300" >
+                        <fa-icon [icon]="faClose"></fa-icon>
+                    </button>
+                 </div>
+            </header>
+
+            <div class="form-content p-4">
+                <div class="form-body text-center">
+                    <div class="warning-sign mt-5">
+                        <fa-icon [icon]="faWarning" class="text-[#CD5656] text-6xl"></fa-icon>
+                    </div>
+                    <div class="warning-text mt-5">
+                         <p>Are you sure you want to delete ?</p>
+                    </div>
+                </div>
+                <div class="form-footer flex justify-end p-4 mt-5">
+                    <button (click)="onDeleteCustomer()" 
+                        class="bg-[#CD5656] text-white px-4 py-2 rounded-lg mr-2 cursor-pointer hover:bg-red-400">
+                        <!-- <fa-icon [icon]="faTrash" class="text-white"></fa-icon> -->
+                        <span class="text-white">Delete</span>
+                    </button>
+                    <button (click)="onHideDeleteModal()" class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer hover:bg-[#D3D3D3]">
+                        <span>Cancel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--End Delete Customer Modal-->
+
+    <!---Start Update Customer Modal -->
+    <div *ngIf="this.showUpdateCustomerModal" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50 px-4">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3">
+            <header class="bg-[#347433] text-white rounded-t-lg flex justify-between p-3">
+                <div>
+                    <h1 class="text-2xl">Update Customer</h1>
+                </div>
+                <div>
+                    <button  class="cursor-pointer text-white hover:text-gray-300">
+                        <!-- <fa-icon [icon]="faClose" style="cursor:pointer; font-size: 20px;"></fa-icon> -->
+                    </button>
+                </div>
+            </header>
+
+            <div class="form-content mt-2">
+                <form [formGroup]="this.updateCustomerForm" (ngSubmit)="onUpdateCustomer()" >
+                    <div class="form-group p-2">
+                        <label for="firstName" class="block mb-2">First Name <i class="text-red-500">*</i></label>
+                        <input type="text" id="firstName" formControlName="firstName"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter First Name">
+                        
+                        <div *ngIf="updateCustomerForm.get('firstName')?.touched && updateCustomerForm.get('firstName')?.invalid" class="text-red-500 text-sm">
+                            <span *ngIf="updateCustomerForm.get('firstName')?.errors?.['required']">First Name is required.</span>
+                        </div>
+
+                    </div>
+                  
+                    <div class="form-group p-2">
+                        <label for="lastName" class="block mb-2">Last Name <i class="text-red-500">*</i></label>
+                        <input type="text" id="lastName" formControlName="lastName"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter Last Name">
+
+                        <div *ngIf="updateCustomerForm.get('lastName')?.touched && updateCustomerForm.get('lastName')?.invalid" class="text-red-500 text-sm">
+                            <span *ngIf="updateCustomerForm.get('lastName')?.errors?.['required']">Last Name is required.</span>
+                        </div>
+                    </div>
+
+                     <div class="form-group p-2">
+                        <label for="phoneNumber">Phone </label>
+                        <input type="text" class="block mb-2" id="phoneNumber" formControlName="phoneNumber"
+                        class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                        placeholder="Enter Phone Number" (input)="allowOnlyNumbers($event)" maxlength="11">
+
+                        <div *ngIf="updateCustomerForm.get('phoneNumber')?.touched && updateCustomerForm.get('phoneNumber')?.invalid" class="text-red-500 text-sm">
+                            <span *ngIf="updateCustomerForm.get('phoneNumber')?.errors?.['required']">Phone Number is required.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group p-2">
+                        <div class="flex justify-between items-center gap-1">
+                            <div class="flex-1">
+                                <label for="address">Address</label>
+                                <input type="text" class="block mb-2" id="address" formControlName="address"
+                                class="w-full border border-gray-300 p-2 rounded-lg placeholder-gray-500"
+                                placeholder="Enter Address">
+                                
+                                <div *ngIf="updateCustomerForm.get('address')?.touched && updateCustomerForm.get('address')?.invalid" class="text-red-500 text-sm">
+                                    <span *ngIf="updateCustomerForm.get('address')?.errors?.['required']">Address is required.</span>
+                                </div>
+                            </div>
+
+                            <div class="flex-1">
+                               <label for="city" class="block">City</label>
+
+                                <select id="city-dropdown"name="city" formControlName="city"
+                                    class="bg-white border border-gray-300 p-2 rounded-md w-full">
+                                    <option value="" disabled>Select a city</option>
+                                    <option *ngFor="let city of cities" [value]="city.name">
+                                        {{city.name}}
+                                    </option>
+                                </select>
+
+                                <div *ngIf="updateCustomerForm.get('city')?.touched && updateCustomerForm.get('city')?.invalid" class="text-red-500 text-sm">
+                                    <span *ngIf="updateCustomerForm.get('city')?.errors?.['required']">City is required.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group p-4 flex justify-end">
+                        <button type="submit" class="bg-[#347433] text-white px-4 py-2 rounded-lg mr-2 cursor-pointer">Update </button>
+                        <button type="button" class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer" 
+                        (click)="onHideUpdateCustomerModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- End Update Customer Modal -->
+</main>
+</div>
+

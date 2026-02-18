@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css?family=Karla:400,700&display=swap');
+.font-family-karla { font-family: karla; }
+.bg-sidebar { background: #3674B5; }
+.cta-btn { color: #3d68ff; }
+.upgrade-btn { background: #1947ee; }
+.upgrade-btn:hover { background: #0038fd; }
+.active-nav-link { background: #578FCA; }
+.nav-item:hover { background: #578FCA; }
+.account-link:hover { background: #3d68ff; }
+
+#sidebar-link.active
+{
+    background-color: #578FCA;
+}

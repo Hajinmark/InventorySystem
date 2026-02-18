@@ -1,0 +1,257 @@
+<div class="manage-order-container">
+<header class="mb-10 mt-5">
+    <h1 class="text-3xl font-bold">Manage Orders</h1>
+</header>
+
+<div class="">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-2xl shadow">
+            <h1 class="text-2xl text-left">Pending Orders</h1>
+            <span class="text-2xl font-bold">
+                {{ this.pending}}
+            </span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow">
+            <h1 class="text-2xl text-left">Completed Orders</h1>
+            <span class="text-2xl font-bold">
+                {{ this.completed }}
+            </span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow">
+            <h1 class="text-2xl text-left">In Process</h1>
+            <span class="text-2xl font-bold">
+                {{ this.process }}
+            </span>
+        </div>
+        <div class="bg-white p-4 rounded-2xl shadow">
+            <h1 class="text-2xl text-left">Cancelled Orders</h1>
+            <span class="text-2xl font-bold">
+                {{ this.cancelled }} 
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="search-container bg-white p-4 mb-5 shadow">
+  <form class="flex flex-wrap gap-4 items-end" [formGroup]="this.searchForm" (ngSubmit)="onFilterOrder()">
+    <!-- Status -->
+    <div class="w-full sm:w-1/2 lg:w-40">
+      <label>Status :</label>
+      <select formControlName="status" class="bg-white border border-gray-300 p-2 rounded-md w-full"
+        formControlName="status" >
+        <option value="All" selected>All</option>
+        <option value="Pending">Pending</option>
+        <option value="Processing">Processing</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <!-- From Date -->
+    <div class="w-full sm:w-1/2 lg:w-40">
+      <label>From :</label>
+      <input
+        type="date"
+        formControlName="fromDate"
+        class="bg-white border border-gray-300 p-2 rounded-md w-full"
+      >
+    </div>
+
+    <!-- To Date -->
+    <div class="w-full sm:w-1/2 lg:w-40">
+      <label>To :</label>
+      <input
+        type="date"
+        formControlName="toDate"
+        class="bg-white border border-gray-300 p-2 rounded-md w-full"
+      >
+    </div>
+
+    <!-- Search -->
+    <div class="w-full sm:w-full lg:flex-1">
+      <label>Search :</label>
+      <input
+        type="text"
+        formControlName="searchOrder"
+        class="bg-white border border-gray-300 p-2 rounded-md w-full"
+        placeholder="Search Order"
+      >
+    </div>
+
+    <!-- Button -->
+    <div class="w-full lg:w-auto lg:ml-auto flex items-end">
+      <button
+        type="submit"
+        class="w-full lg:w-auto bg-[#3674B5] text-white px-4 py-2 rounded cursor-pointer"
+      >
+        Search
+      </button>
+    </div>
+
+  </form>
+</div>
+
+
+
+<div class="orders-table overflow-x-auto bg-white rounded-2xl shadow p-4">
+  <table class="table-auto min-w-full border border-gray-300">
+        <thead class="bg-gray-300 text-left">
+        <tr>
+            <th class="px-6 py-3">Order No.</th>
+            <th class="px-6 py-3">Customer Name</th>
+            <th class="px-6 py-3">Order Date</th>
+            <th class="px-6 py-3">Status</th>
+            <th class="px-6 py-3">Total</th>
+            <th class="px-6 py-3 text-center">Action</th>
+        </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-300">
+        <tr class="text-left divide-x divide-gray-300" *ngFor="let order of customerOrders | paginate: { itemsPerPage: pageSize, currentPage: page }">
+            <td class="px-6 py-3">{{ order.orderNumber }}</td>
+            <td class="px-6 py-3">{{ order.customerName }}</td>
+            <td class="px-6 py-3">{{ order.orderDate | date : 'MMM d, y'}}</td>
+            <td class="px-6 py-3 text-center">
+                @if(order.status === 'Pending')
+                {
+                    <!-- <span class="bg-[#FEF9C2] text-[#AE5F00] p-1.5 pl-2 pr-2 rounded-2xl">Pending</span> -->
+                    <span class="bg-amber-400 text-white pr-2 pl-2 rounded-full">Pending</span>
+                }
+
+                @if(order.status === 'Processing')
+                {
+                    <span class="bg-blue-400 text-white pr-2 pl-2 rounded-full">Processing</span>
+                }
+
+                @if(order.status === 'Completed')
+                {
+                    <span class="bg-green-400 text-white pr-2 pl-2 rounded-full">Completed</span>
+                }
+
+                @if(order.status === 'Cancelled')
+                {
+                    <span class="bg-red-400 text-white pr-2 pl-2 rounded-full">Cancelled</span>
+                }
+
+            </td>
+            <td class="px-6 py-3">P {{ order.totalPrice }}</td>
+            <td class="px-6 py-3 text-center space-x-2">
+            <!-- <button class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">View</button>
+            <button class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600">Update</button> -->
+                <!-- Delete Button -->
+                <button class="text-[#3674B5] hover:text-blue-800 cursor-pointer" (click)="onShowViewModal(order.orderID)">
+                    <fa-icon [icon]="faEye"></fa-icon>
+                </button>
+                <!-- Update Button -->
+                <button class="text-teal-600 hover:text-teal-800 cursor-pointer" (click)="onShowUpdateModal(order.orderID, order.productID)">
+                    <fa-icon [icon]="faEdit"></fa-icon>
+                </button>
+            </td>
+        </tr>
+        </tbody>
+  </table>
+
+   <!-- Pagination -->
+    <footer class="flex justify-center mt-6">
+        <pagination-controls
+            (pageChange)="page = $event"
+            previousLabel="Previous"
+            nextLabel="Next"
+            [responsive]="true">
+        </pagination-controls>
+    </footer>
+
+    <!--- Start View Modal --->
+    <div *ngIf="this.showViewModal" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50 px-4">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3">
+            <header class="bg-[#3674B5] text-white rounded-t-lg flex justify-between p-3">
+                <div>
+                    <h1 class="text-2xl">View Details</h1>
+                </div>
+            </header>
+
+            <body>
+                <form>
+                    <div class="grid grid-cols-2 gap-4  mt-8 ml-4">
+                        <span class="text-gray-600 font-medium text-left">Order No:</span>
+                        <span>{{ orderDetails.orderNo }}</span>
+
+                        <span class="text-gray-600 font-medium text-left">Customer :</span>
+                        <span>{{ orderDetails.customerName }}</span>
+
+                        <span class="text-gray-600 font-medium text-left">Ordered Date : </span>
+                        <span>{{ orderDetails.orderDate | date : 'MMM d, y' }}</span>
+
+                        <span class="text-gray-600 font-medium text-left">Status : </span>
+                        <span>{{ orderDetails.status }}</span>
+
+                        <span class="text-gray-600 font-medium text-left">Product :</span>
+                        <span>{{ orderDetails.item }}</span>
+
+                        <span class="text-gray-600 font-medium text-left">Quantity :</span>
+                        <span>{{ orderDetails.quantity }}</span>
+
+                        <span class="text-gray-600 font-medium text-left">Amount :</span>
+                        <span>{{ orderDetails.price }}</span>
+
+                         <span class="text-gray-600 font-medium text-left">Total Amount :</span>
+                        <span>{{ orderDetails.total }}</span>
+                        
+                    </div>
+                </form>
+
+                 <div class="order-form m-5">
+                        <div class="button-group p-4 float-right">
+                            <button type="button" class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer"
+                            (click)="onHideViewModal()">Close</button>
+                        </div>
+                </div>
+            </body>
+        </div>
+    </div>
+    <!--- End View Modal --->
+
+    <!-- Update Order Modal-->
+    <div *ngIf="this.showUpdateModal" class="add-category-form fixed inset-0 flex justify-center items-start pt-20 bg-black/50 px-4">
+        <div class="form-container bg-white rounded-lg shadow-md w-1/3">
+            <header class="bg-[#3674B5] text-white rounded-t-lg flex justify-between p-3">
+                <div>
+                    <h1 class="text-2xl">Update Order</h1>
+                </div>
+            </header>
+
+            <body>
+                <form [formGroup]="this.updateForm" (ngSubmit)="onUpdateOrderDetails()" >
+                    <div class="m-8">
+                        <label>Status :</label>
+                        <select class="bg-white border border-gray-300 p-2 rounded-md w-full"
+                            formControlName="status">
+                            <option value="Pending">Pending</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="m-8">
+                        <label>Remarks :</label><br>
+                        <textarea name="" id="" class="bg-white border border-gray-300 p-2 rounded-md w-full" formControlName="remarks">
+
+                        </textarea>
+                    </div>
+                    <div class="order-form">
+                        <div class="button-group p-4 float-right">
+                            <button type="submit" class="bg-[#3674B5] text-white px-4 py-2 rounded-lg cursor-pointer mr-5">Update</button>
+                            <button type="button" class="bg-white border border-gray-400 px-4 py-2 rounded-lg cursor-pointer"
+                            (click)="onHideUpdateModal()">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+                 
+            </body>
+        </div>
+    </div>
+    <!-- End Update Order Modal-->
+ 
+</div>
+
+

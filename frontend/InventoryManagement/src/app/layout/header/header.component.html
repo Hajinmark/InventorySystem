@@ -1,0 +1,36 @@
+<header class="h-16 bg-white shadow flex items-center justify-between px-6">
+  <!-- Left: App Name / Logo -->
+  <div class="text-xl font-bold text-gray-800">
+    
+  </div>
+
+  <!-- Right: User Info -->
+  <div class="relative" *ngIf="isLoggedIn">
+     <button class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-100 cursor-pointer" (click)="toggleDropdown()"> 
+        <span class="font-medium text-gray-700">{{ username }}</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 9l-7 7-7-7" />
+        </svg>
+    </button>
+
+    <div
+      *ngIf="isDropdownOpen"
+      class="absolute right-0 mt-2 w-44 bg-white border rounded-lg shadow-lg z-50">
+
+      <a (click)="this.goToUserProfile()"
+        class="block px-4 py-2 text-gray-700 hover:bg-gray-100">
+        Profile
+      </a>
+      <div class="border-t"></div>
+
+      <button
+        class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50"
+        (click)="onLogOut()">
+        Logout
+      </button>
+    </div>
+  </div>
+</header>
+
+
