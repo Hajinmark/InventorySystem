@@ -12,8 +12,5 @@ namespace InventorySystem.Interface
         Task<OrdersStatus[]> CountOrderStatus();
         Task<List<OrderCollectionDTO>> FilterOrders(string ? status, DateTime ? from, DateTime ? to, string ? searchOrder);
         DataTable SampleOrderReport(string spName, SqlParameter[] parameters = null);
-        
-        
-        
     }
 }

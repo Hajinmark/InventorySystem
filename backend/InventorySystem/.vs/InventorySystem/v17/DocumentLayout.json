@@ -3,28 +3,36 @@
   "WorkspaceRootPath": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:controllers\\usercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\service\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:service\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\interface\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:interface\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\model\\dtos\\userprofileupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:model\\dtos\\userprofileupdatedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\service\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:service\\categoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\profiles\\mappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:profiles\\mappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\model\\dtos\\loginresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:model\\dtos\\loginresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\service\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:service\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\interface\\iorderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:interface\\iorderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|c:\\users\\markg\\desktop\\personalproject\\inventorymanagementsystem\\backend\\inventorysystem\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB2E89F1-B789-44F7-8688-81033748681E}|InventorySystem.csproj|solutionrelative:controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,7 +42,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -42,16 +50,52 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "UserProfileUpdateDTO.cs",
-              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Model\\DTOs\\UserProfileUpdateDTO.cs",
-              "RelativeDocumentMoniker": "Model\\DTOs\\UserProfileUpdateDTO.cs",
-              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Model\\DTOs\\UserProfileUpdateDTO.cs",
-              "RelativeToolTip": "Model\\DTOs\\UserProfileUpdateDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAkAAAAdAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-11T16:55:36.102Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-11T16:55:33.389Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAADwAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-17T15:20:01.614Z",
+              "WhenOpened": "2026-03-05T16:12:48.77Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CategoryRepository.cs",
+              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Service\\CategoryRepository.cs",
+              "RelativeDocumentMoniker": "Service\\CategoryRepository.cs",
+              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Service\\CategoryRepository.cs",
+              "RelativeToolTip": "Service\\CategoryRepository.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAA5wCEAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T15:59:24.701Z"
             },
             {
               "$type": "Document",
@@ -61,62 +105,45 @@
               "RelativeDocumentMoniker": "Profiles\\MappingProfile.cs",
               "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Profiles\\MappingProfile.cs",
               "RelativeToolTip": "Profiles\\MappingProfile.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABoAAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-05T16:10:30.149Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-05T15:57:22.149Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "Controllers\\OrderController.cs",
+              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "Controllers\\OrderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T15:11:53.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IOrderRepository.cs",
+              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Interface\\IOrderRepository.cs",
+              "RelativeDocumentMoniker": "Interface\\IOrderRepository.cs",
+              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Interface\\IOrderRepository.cs",
+              "RelativeToolTip": "Interface\\IOrderRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T15:12:00.55Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "LoginResponseDTO.cs",
-              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Model\\DTOs\\LoginResponseDTO.cs",
-              "RelativeDocumentMoniker": "Model\\DTOs\\LoginResponseDTO.cs",
-              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Model\\DTOs\\LoginResponseDTO.cs",
-              "RelativeToolTip": "Model\\DTOs\\LoginResponseDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAYAAAA8AAAAAAAAAA==",
+              "Title": "OrderRepository.cs",
+              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Service\\OrderRepository.cs",
+              "RelativeDocumentMoniker": "Service\\OrderRepository.cs",
+              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Service\\OrderRepository.cs",
+              "RelativeToolTip": "Service\\OrderRepository.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAowF8AAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-03T05:54:48.968Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "IUserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Interface\\IUserRepository.cs",
-              "RelativeDocumentMoniker": "Interface\\IUserRepository.cs",
-              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Interface\\IUserRepository.cs",
-              "RelativeToolTip": "Interface\\IUserRepository.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAxwA4AAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-26T15:57:18.165Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UserController.cs",
-              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Controllers\\UserController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UserController.cs",
-              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Controllers\\UserController.cs",
-              "RelativeToolTip": "Controllers\\UserController.cs",
-              "ViewState": "AgIAAIwAAAAAAAAAAAAwwJ4AAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-03T05:36:08.255Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Service\\UserRepository.cs",
-              "RelativeDocumentMoniker": "Service\\UserRepository.cs",
-              "ToolTip": "C:\\Users\\markg\\Desktop\\PersonalProject\\InventoryManagementSystem\\backend\\InventorySystem\\Service\\UserRepository.cs",
-              "RelativeToolTip": "Service\\UserRepository.cs",
-              "ViewState": "AgIAAEAAAAAAAAAAAAAuwFAAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-26T15:57:40.071Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-26T15:12:16.245Z"
             }
           ]
         }
